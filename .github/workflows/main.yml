@@ -1,0 +1,85 @@
+me": "velune"
+
+"private": true,
+
+"type": "module",
+
+"scripts": {
+
+"dev": "vite --host",
+
+"build": "tsc --noEmit && vite build",
+
+"preview": "vite preview --host"
+
+10
+
+able/plus-jakart
+
+0.1",
+
+12
+
+13
+
+14
+
+"@fontsour
+
+"framer-motion": "^15.0.3",
+
+"lucide-react": "^1.96.0"
+
+"music-metadata": "^13.11.0",
+
+15
+
+16
+
+"@capacitor/android": "^8.0.0",
+
+18
+
+19
+
+: "^8.0.0"
+
+20
+
+21
+
+22
+
+23
+
+24
+
+25
+
+26
+
+27
+
+28
+
+"@tailwindcss/vite": "^4.3.5",
+
+"@types/i ^19.3.4",
+
+"@types/reac "^19.3.0",
+
+"@vitejs/plu
+
+"tailwindcss": "^4.3.5",
+
+"typescript": "^7.1.2",
+
+"vite": "^8.4.6",
+
+29
+
+acitor/cli": "^8.0.0"
+
+30
+
+31
