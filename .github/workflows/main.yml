@@ -1,85 +1,49 @@
-me": "velune"
+name: Build VELUNE APK
 
-"private": true,
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
 
-"type": "module",
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-"scripts": {
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-"dev": "vite --host",
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
 
-"build": "tsc --noEmit && vite build",
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
 
-"preview": "vite preview --host"
+      - name: Install dependencies
+        run: npm install
 
-10
+      - name: Build web app
+        run: npm run build
 
-able/plus-jakart
+      - name: Add Android
+        run: npx cap add android
 
-0.1",
+      - name: Sync Android
+        run: npx cap sync android
 
-12
+      - name: Build APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug
 
-13
-
-14
-
-"@fontsour
-
-"framer-motion": "^15.0.3",
-
-"lucide-react": "^1.96.0"
-
-"music-metadata": "^13.11.0",
-
-15
-
-16
-
-"@capacitor/android": "^8.0.0",
-
-18
-
-19
-
-: "^8.0.0"
-
-20
-
-21
-
-22
-
-23
-
-24
-
-25
-
-26
-
-27
-
-28
-
-"@tailwindcss/vite": "^4.3.5",
-
-"@types/i ^19.3.4",
-
-"@types/reac "^19.3.0",
-
-"@vitejs/plu
-
-"tailwindcss": "^4.3.5",
-
-"typescript": "^7.1.2",
-
-"vite": "^8.4.6",
-
-29
-
-acitor/cli": "^8.0.0"
-
-30
-
-31
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VELUNE-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
