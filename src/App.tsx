@@ -28,6 +28,7 @@ export default function App(){
  },[p.msg]);
 
  const ids=(a:Song[])=>a.map(s=>s.id);
+
  const rows=(a:Song[])=>(
   <div className="stack">
    {a.map(s=><Row key={s.id} s={s} ctx={ids(a)}/>)}
@@ -318,7 +319,7 @@ export default function App(){
    )}
 
    <AnimatePresence>
-    {full&&<NowPlaying close={()=>setFull(false}/>}
+    {full&&<NowPlaying close={()=>setFull(false)}/>}
    </AnimatePresence>
 
    {ask&&<Dialog ask={ask} close={()=>setAsk(null)}/>}
